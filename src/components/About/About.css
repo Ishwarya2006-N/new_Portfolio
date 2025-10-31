@@ -1,0 +1,113 @@
+/* =========================
+   About.css — improved alignment (same theme)
+   ========================= */
+
+.about {
+  max-width: 900px;
+  margin: 120px auto;        /* centers the whole card */
+  padding: 60px 24px;
+  box-sizing: border-box;
+  background: #f8fdf9;       /* very light tone of your theme */
+  border-radius: 20px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+  transition: all 0.25s ease;
+}
+
+/* Heading (always centered) */
+.head {
+  text-align: center;
+  margin-bottom: 22px;
+}
+.head h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #588061;
+  letter-spacing: 0.3px;
+}
+.underline {
+  width: 70px;
+  height: 4px;
+  background-color: #bfd6c4;
+  margin: 10px auto 0;
+  border-radius: 4px;
+}
+
+/* Content container: lets paragraphs breathe */
+.content {
+  max-width: 780px;
+  margin: 18px auto 0;
+  color: #333;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  /* don't force a general text-align here — handle it on p */
+}
+
+/* Paragraphs
+   - Justify on wider screens for a neat block look
+   - text-justify and hyphens reduce large gaps
+*/
+.content p {
+  margin: 0 0 16px 0;
+  text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  -ms-hyphens: auto;
+  hyphens: auto;
+  /* Make last line left aligned on wide screens to avoid awkward stretching */
+  text-align-last: left;
+  -moz-text-align-last: left;
+}
+
+/* Social Icons (centered) */
+.social-links {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: 2.2rem;
+}
+.social-links a i {
+  transition: transform 0.28s ease, color 0.28s ease, filter 0.28s;
+  color: #588061;
+  transform: scale(1);
+}
+.social-links a:hover i {
+  color: #a5d6b0;
+  transform: scale(1.22);
+  filter: drop-shadow(0 0 6px #d8f3dc);
+}
+
+/* Fade-in for subtle polish */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.content, .head { animation: fadeInUp 0.6s ease both; }
+
+/* ===== Responsive: on smaller screens, center paragraphs for readability ===== */
+@media (max-width: 768px) {
+  .about {
+    padding: 40px 16px;
+    margin: 60px 16px;
+    border-radius: 14px;
+  }
+
+  .head h1 {
+    font-size: 1.8rem;
+  }
+
+  .content p {
+    text-align: center;       /* center on mobile — looks much better */
+    hyphens: none;            /* avoid awkward word breaks on tiny widths */
+    text-align-last: center;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .social-links {
+    font-size: 1.9rem;
+    gap: 18px;
+    margin-top: 20px;
+  }
+}
